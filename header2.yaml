@@ -1,0 +1,29 @@
+$schema: "https://spec.openapis.org/oas/3.1.0"
+openapi: 3.1.0
+
+info:
+  title: Multipart Upload API
+  version: 1.0.0
+
+paths:
+  /upload-file:
+    post:
+      summary: Upload a file with userId
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+                fileName:
+                  type: string
+                  contentMediaType: application/octet-stream
+              required:
+                - userId
+                - fileName
+      responses:
+        '200':
+          description: File uploaded successfully

@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info:
+  title: Example API
+  version: 1.0.0
+
+paths:
+  /score:
+    post:
+      summary: Submit a score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                value:
+                  type: number
+                  exclusiveMinimum: 7   # Value must be > 7
+              required:
+                - value
+      responses:
+        "200":
+          description: Score accepted
+

@@ -1,0 +1,47 @@
+$schema: "https://spec.openapis.org/oas/3.1.0"
+openapi: 3.1.0
+
+info:
+  title: PNG Upload API
+  version: 1.0.0
+  description: API to upload a PNG image using base64 encoding.
+
+servers:
+  - url: https://api.example.com
+
+paths:
+  /upload-png:
+    post:
+      summary: Upload a PNG image
+      description: Accepts a base64-encoded PNG image.
+      requestBody:
+        required: true
+        content:
+          image/png:
+            schema:
+              type: string
+              contentEncoding: base64
+              description: Base64-encoded PNG image
+      responses:
+        '200':
+          description: PNG uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                example:
+                  message: "File uploaded successfully"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                example:
+                  error: "Invalid base64 image"

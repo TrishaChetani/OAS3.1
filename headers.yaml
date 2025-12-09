@@ -1,0 +1,22 @@
+openapi: 3.1.0
+
+info:
+  title: Binary Upload API
+  version: 1.0.0
+
+paths:
+  /upload:
+    post:
+      summary: Upload raw binary data
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              contentEncoding: binary
+              contentMediaType: application/octet-stream
+      responses:
+        '200':
+          description: File uploaded successfully
+

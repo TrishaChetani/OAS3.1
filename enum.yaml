@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: Const Integer Request API
+  version: 1.0.0
+
+paths:
+  /validate-number:
+    post:
+      summary: Validate that request body contains the integer 1
+      description: >
+        This endpoint only accepts the exact value **1** in the request body
+        with media type text/plain.
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: integer
+              const: 1
+            examples:
+              validExample:
+                summary: Example body
+                value: 1
+      responses:
+        "200":
+          description: Value accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Value is valid"
+        "400":
+          description: Invalid value supplied
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Only the integer 1 is allowed"
+

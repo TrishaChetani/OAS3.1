@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: File Upload API
+  version: 1.0.0
+
+paths:
+  /upload:
+    post:
+      summary: Upload file with order ID
+      description: Accepts multipart form-data containing order ID and a file name.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                orderId:
+                  type: integer
+                  description: Unique order identifier
+                fileName:
+                  type: string
+                  description: Name of the file being uploaded
+                  contentMediaType: application/octet-stream
+              required:
+                - orderId
+                - fileName
+
+      responses:
+        "200":
+          description: File upload successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  uploadedFile:
+                    type: string
+                    example: "file.bin"
+                required:
+                  - status
+
